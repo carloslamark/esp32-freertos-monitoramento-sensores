@@ -1,0 +1,43 @@
+menu "Configuração do Projeto"
+
+    menu "Configuração do Sensor DS18B20"
+        config ONE_WIRE_GPIO
+            int "GPIO do barramento 1-Wire"
+            default 5
+            help
+                Número do GPIO onde o pino de DADOS do sensor está conectado.
+                Lembre-se do resistor pull-up de 4.7k (ou 1k).
+
+        config DS18X20_ADDR
+            hex "Endereço do Sensor (Opcional)"
+            default "27041685c771ff28"
+            help
+                Endereço hexadecimal do sensor para filtragem.
+    endmenu
+
+    menu "Configuração do WiFi"
+        config WIFI_SSID
+            string "Nome da Rede WiFi (SSID)"
+            default "NomeDaRede"
+            help
+                Nome da rede WiFi para conectar.
+
+        config WIFI_PASSWORD
+            string "Senha do WiFi"
+            default "SenhaDaRede123"
+            help
+                Senha da rede WiFi.
+
+        config WIFI_MAX_RETRY
+            int "Máximo de tentativas de reconexão"
+            default 10
+            help
+                Quantas vezes tentar reconectar antes de desistir.
+
+        config API_URL
+            string "URL do Servidor (API)"
+            default "http://18.116.33.88/api/dados"
+            help
+                Endereço completo para o POST HTTP.
+    endmenu
+endmenu
